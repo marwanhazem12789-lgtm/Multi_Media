@@ -1,8 +1,8 @@
 import cv2
 import imutils
-image = cv2.imread("images.png")
+image = cv2.imread("image.png")
 
-translated = imutils.resize(image , 50 , 50)
+translated = imutils.resize(image=image , height= 50 ,width= 50)
 cv2.imshow("Original Image", image)
 cv2.imshow("Rizes Image", translated)
 cv2.waitKey(0)

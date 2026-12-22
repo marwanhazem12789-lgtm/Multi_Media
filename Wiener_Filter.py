@@ -1,10 +1,16 @@
-import cv2
+import numpy as np
+import scipy.io.wavfile as wavfile
 from scipy.signal import wiener
 
-img = cv2.imread('image.png ',  cv2.IMREAD_GRAYSCALE)
-res = wiener(img.astype(float), mysize=(5, 5)).astype('uint8')
+fs, noisy_signal = wavfile.read("noisy_audio.wav")
 
-cv2.imshow('Original', img)
-cv2.imshow('Wiener Result', res)
-cv2.waitKey(0)
-cv2.destroyAllWindows()
+noisy_signal = noisy_signal / np.max(np.abs(noisy_signal))
+
+filtered_signal = wiener(noisy_signal, noise=1e-1)
+
+filtered_signal = (filtered_signal * 32767).astype(np.int16)
+
+wavfile.write("filtered_audio.wav", fs, filtered_signal)
+
+
+

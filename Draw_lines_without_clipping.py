@@ -8,6 +8,8 @@ cv2.rectangle(img, (100, 100), (300, 300), (0, 255, 0), thickness=2)
 cv2.line(img, (50, 50), (350, 350), (0, 0, 0), thickness=2)  
 cv2.line(img, (150, 50), (150, 350), (0, 0, 255), thickness=2)  
 
+
+
 cv2.imshow("Clipping Simulation", img)
 
 cv2.waitKey(0)
